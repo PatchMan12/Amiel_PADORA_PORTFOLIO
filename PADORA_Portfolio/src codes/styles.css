@@ -1,0 +1,232 @@
+
+:root {
+    --paper: #e8dcc0;      
+    --card: #f4ebd4;       
+    --ink: #3a2e28;        
+    --red: #b8383b;        
+    --red-dark: #8a2527;
+    --blu: #5b7a8c;        
+    --orange: #cf7336;     
+    --yellow: #f2b53c;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+.portfolio {
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(58, 46, 40, 0.08) 1px, transparent 1px);
+    background-size: 14px 14px;
+
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    margin: 0;
+    font: 1rem/1.6 "Roboto Slab", Georgia, serif;
+    color: var(--ink);
+}
+
+h1, h2, h3, .logo {
+    font-family: Oswald, Impact, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+}
+
+nav, main {
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+/* Sidebar nav: RED team panel */
+nav {
+    background-color: var(--red);
+    border-right: 6px solid var(--ink);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: start;
+}
+
+.logo {
+    margin: 0 0 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--yellow);
+    font-size: 1.5rem;
+    color: var(--card);
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 0.65rem 0.75rem;
+    margin-bottom: 0.25rem;
+    font-family: Oswald, Impact, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    color: var(--card);
+    border-left: 4px solid transparent;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background-color: var(--red-dark);
+    border-left-color: var(--yellow);
+    color: var(--yellow);
+    outline: none;
+}
+
+/* Centered content column */
+main {
+    width: 100%;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    text-align: center;
+}
+
+section {
+    background-color: var(--card);
+    border: 3px solid var(--ink);
+    border-top: 10px solid var(--red);
+    box-shadow: 8px 8px 0 rgba(58, 46, 40, 0.35);
+    padding: 2rem 1.5rem;
+    margin-bottom: 2.5rem;
+    scroll-margin-top: 1.5rem;
+}
+
+/* Alternate RED / BLU like the two teams */
+section:nth-of-type(even) {
+    border-top-color: var(--blu);
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin: 0 0 1rem; color: var(--red-dark); }
+h2 { font-size: 2rem; margin: 0 0 1rem; color: var(--ink); }
+h3 { font-size: 1.25rem; margin: 0 0 0.25rem; color: var(--orange); }
+
+h2::after {
+    content: "";
+    display: block;
+    width: 4rem;
+    height: 5px;
+    margin: 0.6rem auto 0;
+    background: var(--orange);
+}
+
+p { max-width: 65ch; margin-inline: auto; }
+
+/* Education */
+.education-list {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.education-list li {
+    padding: 1rem;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-left: 8px solid var(--blu);
+}
+
+.education-list li:first-child { border-left-color: var(--red); }
+
+.meta {
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Certificates */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.cert-grid figure {
+    margin: 0;
+    padding: 0.6rem;
+    background: #fff;
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 rgba(58, 46, 40, 0.35);
+}
+
+.cert-grid figure:nth-child(odd)  { border-bottom: 8px solid var(--red); }
+.cert-grid figure:nth-child(even) { border-bottom: 8px solid var(--blu); }
+
+.cert-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cert-grid figcaption {
+    margin-top: 0.5rem;
+    font-family: Oswald, Impact, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Responsive Design */
+
+/* Tablet Design */
+@media (max-width: 768px) {
+    .portfolio {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    nav {
+        position: sticky;
+        height: auto;
+        z-index: 10;
+        border-right: 0;
+        border-bottom: 6px solid var(--ink);
+        padding-block: 0.75rem;
+    }
+
+    .logo { display: none; }
+
+    nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 1rem;
+    }
+
+    nav a {
+        margin: 0;
+        padding: 0.4rem 0.5rem;
+        border-left: 0;
+        border-bottom: 3px solid transparent;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+        border-bottom-color: var(--yellow);
+    }
+
+    section { scroll-margin-top: 6rem; }
+}
+
+/* Mobile Design */
+@media (max-width: 440px) {
+    nav, main {
+        padding: 0.75rem;
+    }
+
+    section { padding: 1.25rem 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
